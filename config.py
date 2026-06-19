@@ -10,18 +10,18 @@ TELEGRAM_CHAT_ID = int(os.getenv("TELEGRAM_CHAT_ID", "0"))
 
 # ---------- Pre-filter for subscribed symbols ----------
 MIN_AGE_DAYS = int(os.getenv("MIN_AGE_DAYS", "90"))
-MIN_VOLUME_USD_24H = float(os.getenv("MIN_VOLUME_USD_24H", "10000000"))  # $10M
+MIN_VOLUME_USD_24H = float(os.getenv("MIN_VOLUME_USD_24H", "3000000"))  # $3M - больше монет в трекинге
 SYMBOL_REFRESH_HOURS = int(os.getenv("SYMBOL_REFRESH_HOURS", "6"))
 
 # ---------- Liquidation thresholds (USD in rolling window) ----------
-LIQ_WINDOW_SEC = int(os.getenv("LIQ_WINDOW_SEC", "300"))   # 5 minutes
-LIQ_1STAR_USD = float(os.getenv("LIQ_1STAR_USD", "300000"))     # $300K = 1★
-LIQ_2STAR_USD = float(os.getenv("LIQ_2STAR_USD", "750000"))     # $750K = 2★
-LIQ_3STAR_USD = float(os.getenv("LIQ_3STAR_USD", "2000000"))    # $2M = 3★
+LIQ_WINDOW_SEC = int(os.getenv("LIQ_WINDOW_SEC", "300"))           # 5 minutes
+LIQ_1STAR_USD = float(os.getenv("LIQ_1STAR_USD", "700000"))        # $700K = 1 star
+LIQ_2STAR_USD = float(os.getenv("LIQ_2STAR_USD", "1000000"))       # $1.0M = 2 stars
+LIQ_3STAR_USD = float(os.getenv("LIQ_3STAR_USD", "2500000"))       # $2.5M = 3 stars
 MIN_STARS_TO_ALERT = int(os.getenv("MIN_STARS_TO_ALERT", "1"))
 
-# BTC market-wide filter: skip alt alert if BTC has huge same-side liquidations
-BTC_LIQ_THRESHOLD = float(os.getenv("BTC_LIQ_THRESHOLD", "5000000"))  # $5M+ on BTC = market-wide
+# BTC market-wide filter
+BTC_LIQ_THRESHOLD = float(os.getenv("BTC_LIQ_THRESHOLD", "5000000"))
 
 # ---------- Alert cooldown per symbol+side ----------
 COOLDOWN_MIN = int(os.getenv("COOLDOWN_MIN", "10"))
@@ -33,7 +33,7 @@ POSITION_TIMEOUT_MIN = int(os.getenv("POSITION_TIMEOUT_MIN", "30"))
 POSITION_CHECK_INTERVAL_MIN = int(os.getenv("POSITION_CHECK_INTERVAL_MIN", "2"))
 POSITIONS_FILE = os.getenv("POSITIONS_FILE", "liq_positions.json")
 
-# ---------- Blacklist ----------
+# ---------- Blacklist (giants excluded from tracking) ----------
 BLACKLIST = {
     "BTC", "ETH", "XRP", "SOL", "BNB", "ADA", "DOGE", "TRX",
     "AVAX", "DOT", "LINK", "MATIC", "LTC", "BCH", "TON",
